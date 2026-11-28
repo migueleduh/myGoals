@@ -1,5 +1,5 @@
-import type { Goal } from "../types/Goal";
-import type { Habit } from "../types/Habit";
+import type Goal  from "../types/Goal";
+import type Habit  from "../types/Habit";
 
 export const mockGoals: Goal[] = [
   {

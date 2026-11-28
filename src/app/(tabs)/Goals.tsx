@@ -4,7 +4,7 @@ import Header from '../../components/Header';
 import ScreenWrapper from '../../components/ScrollingWrapper';
 import GoalCard from '../../components/GoalCard';
 import { mockGoals } from '../../mocks';
-import type { Goal } from '../../types/Goal';
+import type  Goal  from '../../types/Goal';
 
 export default function GoalsScreen() {
   const [goals, setGoals] = useState(mockGoals);
