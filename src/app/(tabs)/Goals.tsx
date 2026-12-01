@@ -3,21 +3,12 @@ import { View, Text } from 'react-native';
 import Header from '../../components/Header';
 import ScreenWrapper from '../../components/ScrollingWrapper';
 import GoalCard from '../../components/GoalCard';
-import { mockGoals } from '../../mocks';
 import type  Goal  from '../../types/Goal';
+import { useGoalsStore } from '../../store/useGoalsStore';
 
 export default function GoalsScreen() {
-  const [goals, setGoals] = useState(mockGoals);
-
-  function updateGoalProgress(goal: Goal) {
-    setGoals((currentGoals) =>
-      currentGoals.map((currentGoal) =>
-        currentGoal.id === goal.id
-        ? { ...currentGoal, progress: Math.min(currentGoal.progress + 10, 100) }
-        : currentGoal,
-      ),
-    );
-  }
+  const goals = useGoalsStore((state) => state.goals);
+  const updateGoalProgress = useGoalsStore((state) => state.increaseGoalProgress);
 
   return (
     <ScreenWrapper edges={["top", "left", "right"]}>
@@ -27,7 +18,7 @@ export default function GoalsScreen() {
         <GoalCard
           key={goal.id}
           goal={goal}
-          onUpdate={updateGoalProgress}
+          onUpdate={() => updateGoalProgress(goal.id)}
         />
         ))}
         {goals.length === 0 ? (

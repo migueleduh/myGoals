@@ -1,46 +1,27 @@
 import { ScrollView, Text, View } from 'react-native';
-import { useState } from 'react';
 import Header from '../../components/Header';
 import ScrollingWrapper from '../../components/ScrollingWrapper';
 import CardStreak from '../../components/CardStreak';
 import HabitCard from '../../components/HabitCard';
-import { mockHabits } from '../../mocks';
-import { ScreenContentWrapper } from 'react-native-screens';
+import { useGoalsStore } from '../../store/useGoalsStore';
+import {getLocalDateString} from '../../utils/date';
+
+
 
 export default function HomeScreen() {
-  const [streaks, setStreaks] = useState([
-    { title: 'Sem apostas', days: 12, currentStreak: 12, bestStreak: 28 },
-    {
-      title: 'Sem redes sociais excessivas',
-      days: 7,
-      currentStreak: 7,
-      bestStreak: 15,
-    },
-  ]);
-  const [completedHabitIds, setCompletedHabitIds] = useState<string[]>(() => {
-    const today = new Date().toISOString().slice(0, 10);
-    return mockHabits
-      .filter((habit) => habit.completed_dates.includes(today))
-      .map((habit) => habit.id);
-  });
+const habits = useGoalsStore((state) => state.habits);
+const toggleHabitForToday = useGoalsStore((state) => state.toggleHabitForToday);
+const registerRelapse = useGoalsStore((state) => state.registerRelapse);
 
-  function toggleHabit(id: string) {
-    setCompletedHabitIds((current) =>
-      current.includes(id)
-        ? current.filter((habitId) => habitId !== id)
-        : [...current, id],
-    );
-  }
 
-  function registerRelapse(title: string) {
-    setStreaks((current) =>
-      current.map((streak) =>
-        streak.title === title
-          ? { ...streak, days: 0, currentStreak: 0 }
-          : streak,
-      ),
-    );
-  }
+  function checkHabitToday(habitId: string): boolean {
+    const today = getLocalDateString();
+    const habit = habits.find((h) => h.id === habitId);
+    if (!habit) return false;
+  
+    return habit.completed_dates.includes(today) ? true : false;
+  }   
+
 
   return (
     <ScrollingWrapper edges={["top", "left", "right"]}>
@@ -52,13 +33,20 @@ export default function HomeScreen() {
           contentContainerClassName="gap-4 px-[17px] pb-2"
           showsHorizontalScrollIndicator={false}
         >
-          {streaks.map((streak) => (
-            <CardStreak
-              key={streak.title}
-              {...streak}
-              onRegisterRelapse={() => registerRelapse(streak.title)}
-            />
-          ))}
+          {habits.map((habit) => {
+            if(habit.action === 'leave')
+              return(<CardStreak
+              title={habit.name}
+                days={habit.current_streak}
+                currentStreak={habit.current_streak}
+                bestStreak={habit.best_streak}
+                 onRegisterRelapse={() => registerRelapse(habit.id)}
+                key={habit.id}
+                {...habit}
+              />)
+            return null;
+          }
+      )}
         </ScrollView>
 
         <View className="mt-7 px-4">
@@ -70,18 +58,22 @@ export default function HomeScreen() {
           </Text>
 
           <View className="mt-4 gap-3">
-            {mockHabits.map((habit) => (
-              <HabitCard
-                key={habit.id}
-                name={habit.name}
-                currentStreak={habit.current_streak}
-                completed={completedHabitIds.includes(habit.id)}
-                onToggle={() => toggleHabit(habit.id)}
-              />
-            ))}
+            {habits.map((habit) => {
+             if(habit.action === 'build') 
+                return ( <HabitCard
+                  key={habit.id}
+                  name={habit.name}
+                  currentStreak={habit.current_streak}
+                  completed={checkHabitToday(habit.id)}
+                  onToggle={() => toggleHabitForToday(habit.id)}
+                />) 
+
+              return ;  
+            })} 
           </View>
         </View>
-      
     </ScrollingWrapper>
   );
+
+ 
 }

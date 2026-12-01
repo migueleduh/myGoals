@@ -7,6 +7,7 @@
     frequency: HabitFrequency;
     completed_dates: string[]; // Ex: ["2026-10-13", "2026-10-12"]
     current_streak: number;
+    best_streak: number;
     created_at: string;
     }
 
