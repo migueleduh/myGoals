@@ -36,10 +36,10 @@ O myGoal é uma aplicação  mobile que tem o objetivo de ajudar a organizar tar
 
 #### Checkpoint 2: Regras de Negócio & Gerenciamento de Estado
 - [x] Definição completa das interfaces TypeScript (`Habit`, `Goal`, `HabitType`)
-- [ ] Gerenciamento de estado global/local (React State / Context API / Zustand)
-- [ ] Lógica de **Check-in diário** para hábitos BUILD (incrementar/manter streak)
+- [x] Gerenciamento de estado global/local (React State / Context API / Zustand)
+- [x] Lógica de **Check-in diário** para hábitos BUILD (incrementar/manter streak)
 - [x] Lógica de **Reset de recaída** para hábitos QUIT (reiniciar contador de dias limpo)
-- [ ] Lógica de **Atualização de progresso** das Metas (0 a 100%)
+- [x] Lógica de **Atualização de progresso** das Metas (0 a 100%)
 - [ ] Algoritmo de cálculo de diferença de dias com base nas datas de check-in (`lastCheckedDate`)
 
 #### Checkpoint 3: Persistência Local & Experiência do Usuário (UX)
@@ -88,6 +88,11 @@ link da modelagem: https://dbdiagram.io/d/6aaad989af7c3b0bd1f96387
  * Dados Mocks inseridos nos conteudos das telas
  * ajustado Tab de navegação.
  * estilizado modal, ainda falta um selector, mas a principio o estilo não sera alterado.
+ * implementado `toggleHabitForToday` (check-in diário com streak) e `registerRelapse` (reset de recaída) na store.
+ * adicionado campo `best_streak` ao hábito, preservando o recorde mesmo após uma recaída.
+ * telas separadas por tipo de hábito: carrossel de "dias limpos" mostra só vícios (`leave`) e a rotina diária mostra só hábitos a construir (`build`).
+ * modal de criação agora se adapta ao tipo selecionado: seletor Construir/Deixar no topo quando é Hábito, campo de Prazo quando é Meta.
+ * ajuste de cor do texto digitado nos inputs do formulário (estava preto sobre fundo escuro).
 
   
 

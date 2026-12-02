@@ -31,13 +31,13 @@ export default function Modal() {
           <Text className="pb-2 text-neutral-500">Título</Text>
           <TextInput
             placeholder="Ex: Ler 20 páginas por dia"
-            className="mb-4 rounded-xl border border-neutral-500 bg-zinc-800 px-3 py-3 text-white placeholder:text-neutral-500"
+            className="mb-4 rounded-xl border border-neutral-500 bg-zinc-800 px-3 py-3 text-white placeholderTextColor:text-neutral-500"
           />
 
           <Text className="pb-2 text-neutral-500">Categoria</Text>
           <TextInput
             placeholder="Ex: Saúde, estudo, finanças"
-            className="mb-4 rounded-xl border border-neutral-500 bg-zinc-800 px-3 py-3 text-white placeholder:text-neutral-500"
+            className="mb-4 rounded-xl border border-neutral-500 bg-zinc-800 px-3 py-3 text-white placerTextColor:text-neutral-500"
           />
 
           {valueSelector === 'Goal' && (
@@ -47,7 +47,7 @@ export default function Modal() {
                 value={deadline}
                 onChangeText={setDeadline}
                 placeholder="Ex: 2027-03-31"
-                className="mb-4 rounded-xl border border-neutral-500 bg-zinc-800 px-3 py-3 text-white placeholder:text-neutral-500"
+                className="mb-4 rounded-xl border border-neutral-500 bg-zinc-800 px-3 py-3 text-white placeholderTextColor:text-neutral-500"
               />
             </>
           )}
