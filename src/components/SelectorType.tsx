@@ -1,17 +1,17 @@
-import { EntryType } from "../types";
 import { View,Pressable, Text } from "react-native";
 
 type SegmentedControlProps = {
   value: string;
   onChange: (value: string) => void;
+  options?: { label: string; value: string }[];
 };
 
-export default function SelectorType({ value, onChange }: SegmentedControlProps) {
-  const options: { label: string; value: string }[] = [
-    { label: "Hábito", value: "Habit"  },
-    { label: "Meta", value: "Goal" },
-  ];
+const DEFAULT_OPTIONS = [
+  { label: "Hábito", value: "Habit" },
+  { label: "Meta", value: "Goal" },
+];
 
+export default function SelectorType({ value, onChange, options = DEFAULT_OPTIONS }: SegmentedControlProps) {
   return (
     <View className="flex-row rounded-xl bg-zinc-800 p-1">
       {options.map((option) => {
