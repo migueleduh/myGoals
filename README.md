@@ -40,7 +40,7 @@ O myGoal é uma aplicação  mobile que tem o objetivo de ajudar a organizar tar
 - [x] Lógica de **Check-in diário** para hábitos BUILD (incrementar/manter streak)
 - [x] Lógica de **Reset de recaída** para hábitos QUIT (reiniciar contador de dias limpo)
 - [x] Lógica de **Atualização de progresso** das Metas (0 a 100%)
-- [ ] Algoritmo de cálculo de diferença de dias com base nas datas de check-in (`lastCheckedDate`)
+- [x] Algoritmo de cálculo de diferença de dias com base nas datas de check-in (`lastCheckedDate`)
 
 #### Checkpoint 3: Persistência Local & Experiência do Usuário (UX)
 - [ ] Integração com `AsyncStorage` ou `MMKV` para salvar hábitos e metas offline

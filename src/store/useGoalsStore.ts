@@ -3,6 +3,7 @@ import { mockGoals, mockHabits } from "../mocks";
 import type Goal from "../types/Goal";
 import type Habit from "../types/Habit";
 import { getLocalDateString } from "../utils/date";
+import { diffInDays } from "../utils/daysDiff";
 
 
 type GoalsState = {
@@ -34,18 +35,28 @@ export const useGoalsStore = create<GoalsState>((set, get) => ({
     if (!habit) return;
 
     const alreadyCompleted = habit.completed_dates.includes(today);
+    
+    let newStreak: number;
+    if (alreadyCompleted) {
+      newStreak = habit.current_streak - 1;
+    } else if (habit.completed_dates.length === 0) {
+      newStreak = 1;
+    } else {
+      const lastReleased = habit.completed_dates.reduce((latest, date) =>
+        date > latest ? date : latest
+      );
+      newStreak = diffInDays(lastReleased) > 1 ? 1 : habit.current_streak + 1;
+    }
 
     const updatedHabit: Habit = {
       ...habit,
       completed_dates: alreadyCompleted
         ? habit.completed_dates.filter((date) => date !== today)
         : [...habit.completed_dates, today],
-      current_streak: alreadyCompleted
-        ? habit.current_streak - 1
-        : habit.current_streak + 1,
+      current_streak: newStreak,
         best_streak: alreadyCompleted
         ? habit.best_streak
-        : Math.max(habit.best_streak, habit.current_streak + 1) 
+        : Math.max(habit.best_streak, newStreak)
     };
 
     set((state) => ({
