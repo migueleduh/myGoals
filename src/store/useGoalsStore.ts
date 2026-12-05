@@ -1,0 +1,72 @@
+import { create } from "zustand";
+import { mockGoals, mockHabits } from "../mocks";
+import type Goal from "../types/Goal";
+import type Habit from "../types/Habit";
+import { getLocalDateString } from "../utils/date";
+
+
+type GoalsState = {
+  goals: Goal[];
+  habits: Habit[];
+  increaseGoalProgress: (id: string) => void;
+  toggleHabitForToday: (id: string) => void;
+  registerRelapse: (id:string) => void;
+};
+
+export const useGoalsStore = create<GoalsState>((set, get) => ({
+  goals: mockGoals,
+  habits: mockHabits,
+
+  increaseGoalProgress: (id) => {
+    const goals = get().goals;
+    const newGoals = goals.map((goal) => {
+    
+    return  goal.id === id ? {...goal, progress: goal.progress + 5} : goal;
+    });
+
+    set({goals: newGoals})
+
+  },
+
+  toggleHabitForToday: (id) => {
+    const today = getLocalDateString();
+    const habit = get().habits.find((h) => h.id === id);
+    if (!habit) return;
+
+    const alreadyCompleted = habit.completed_dates.includes(today);
+
+    const updatedHabit: Habit = {
+      ...habit,
+      completed_dates: alreadyCompleted
+        ? habit.completed_dates.filter((date) => date !== today)
+        : [...habit.completed_dates, today],
+      current_streak: alreadyCompleted
+        ? habit.current_streak - 1
+        : habit.current_streak + 1,
+        best_streak: alreadyCompleted
+        ? habit.best_streak
+        : Math.max(habit.best_streak, habit.current_streak + 1) 
+    };
+
+    set((state) => ({
+      habits: state.habits.map((h) => (h.id === id ? updatedHabit : h)),
+    }));
+  },
+
+  registerRelapse: (id) => {
+    const today = getLocalDateString();
+    const habit = get().habits.find((h) => h.id === id);
+    if (!habit) return;
+
+    const updatedHabit: Habit = {
+      ...habit,
+      completed_dates: habit.completed_dates.filter((date) => date !== today),
+      current_streak: 0,
+    };
+
+    set((state) => ({
+      habits: state.habits.map((h) => (h.id === id ? updatedHabit : h)),
+    }));
+  },
+
+}))

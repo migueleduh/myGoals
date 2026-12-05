@@ -14,7 +14,7 @@ export default function HabitCard({
   onToggle,
 }: HabitCardProps) {
   return (
-    <View className="flex-row items-center gap-3 rounded-2xl border border-emerald-900 bg-zinc-900 px-[18px] py-4">
+    <View className={`flex-row items-center gap-3 rounded-2xl border ${completed ? " border-emerald-900" : ""} bg-zinc-900 px-[18px] py-4`}>
       <View className="h-[38px] w-[38px] items-center justify-center rounded-xl bg-emerald-950">
         <Text className="text-base text-emerald-500">✓</Text>
       </View>
