@@ -4,9 +4,10 @@ import type Goal from "../types/Goal";
 import type Habit from "../types/Habit";
 import { getLocalDateString } from "../utils/date";
 import { diffInDays } from "../utils/daysDiff";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { createJSONStorage, persist } from "zustand/middleware";
 
-
-type GoalsState = {
+type GoalHabitState = {
   goals: Goal[];
   habits: Habit[];
   increaseGoalProgress: (id: string) => void;
@@ -14,7 +15,9 @@ type GoalsState = {
   registerRelapse: (id:string) => void;
 };
 
-export const useGoalsStore = create<GoalsState>((set, get) => ({
+export const useGoalsStore = create<GoalHabitState>()(
+  persist(
+    (set, get) => ({
   goals: mockGoals,
   habits: mockHabits,
 
@@ -78,6 +81,15 @@ export const useGoalsStore = create<GoalsState>((set, get) => ({
     set((state) => ({
       habits: state.habits.map((h) => (h.id === id ? updatedHabit : h)),
     }));
-  },
-
-}))
+    },
+    }),
+    {
+      name: "goal-habit-store",
+      storage: createJSONStorage(() => AsyncStorage),
+      partialize: (state) => ({
+        goals: state.goals,
+        habits: state.habits,
+      }),
+    },
+  ),
+);
