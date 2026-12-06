@@ -43,8 +43,8 @@ O myGoal é uma aplicação  mobile que tem o objetivo de ajudar a organizar tar
 - [x] Algoritmo de cálculo de diferença de dias com base nas datas de check-in (`lastCheckedDate`)
 
 #### Checkpoint 3: Persistência Local & Experiência do Usuário (UX)
-- [ ] Integração com `AsyncStorage` ou `MMKV` para salvar hábitos e metas offline
-- [ ] Leitura automática dos dados armazenados ao abrir o aplicativo
+- [x] Integração do `AsyncStorage` com o middleware `persist` do Zustand para salvar hábitos e metas localmente
+- [x] Hidratação automática da store com os dados armazenados ao iniciar o aplicativo
 - [ ] Modal de confirmação antes de resetar ou excluir hábitos/metas
 - [ ] Tratamento de telas vazias (*Empty States*) para quando não houver itens cadastrados
 - [ ] Validação básica dos campos nos formulários de criação
@@ -81,7 +81,8 @@ link da modelagem: https://dbdiagram.io/d/6aaad989af7c3b0bd1f96387
 * **Framework Mobile:** [React Native](https://reactnative.dev/) / [Expo](https://expo.dev/)
 * **Estilização:** [NativeWind / Tailwind CSS](https://www.nativewind.dev/) (ou Styled Components)
 * **Navegação:** [React Navigation](https://reactnavigation.org/) (Bottom Tabs)
-* **Persistência de Dados:** Supabase
+* **Persistência local:** AsyncStorage com o middleware `persist` do Zustand
+* **Backend e banco de dados planejados:** Supabase (autenticação e sincronização na nuvem)
 
 ## Atualizações desde o último checkpoint
  * Estilizado as telas principais utilizando NativeWind e com a implementação de componentes reutilizaveis.
@@ -93,6 +94,7 @@ link da modelagem: https://dbdiagram.io/d/6aaad989af7c3b0bd1f96387
  * telas separadas por tipo de hábito: carrossel de "dias limpos" mostra só vícios (`leave`) e a rotina diária mostra só hábitos a construir (`build`).
  * modal de criação agora se adapta ao tipo selecionado: seletor Construir/Deixar no topo quando é Hábito, campo de Prazo quando é Meta.
  * ajuste de cor do texto digitado nos inputs do formulário (estava preto sobre fundo escuro).
+ * persistência local de metas e hábitos com Zustand `persist` e AsyncStorage; os dados são carregados ao iniciar a store.
 
   
 
