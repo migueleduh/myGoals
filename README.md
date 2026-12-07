@@ -45,9 +45,9 @@ O myGoal é uma aplicação  mobile que tem o objetivo de ajudar a organizar tar
 #### Checkpoint 3: Persistência Local & Experiência do Usuário (UX)
 - [x] Integração do `AsyncStorage` com o middleware `persist` do Zustand para salvar hábitos e metas localmente
 - [x] Hidratação automática da store com os dados armazenados ao iniciar o aplicativo
-- [ ] Modal de confirmação antes de resetar ou excluir hábitos/metas
+- [x] Alerta de confirmação antes de resetar ou excluir hábitos/metas
 - [ ] Tratamento de telas vazias (*Empty States*) para quando não houver itens cadastrados
-- [ ] Validação básica dos campos nos formulários de criação
+- [x] Validação básica dos campos nos formulários de criação
 
 #### Checkpoint Final: Refatoração, Testes & Documentação
 - [ ] Revisão e limpeza de código (remoção de logs e dados simulados)
@@ -95,6 +95,8 @@ link da modelagem: https://dbdiagram.io/d/6aaad989af7c3b0bd1f96387
  * modal de criação agora se adapta ao tipo selecionado: seletor Construir/Deixar no topo quando é Hábito, campo de Prazo quando é Meta.
  * ajuste de cor do texto digitado nos inputs do formulário (estava preto sobre fundo escuro).
  * persistência local de metas e hábitos com Zustand `persist` e AsyncStorage; os dados são carregados ao iniciar a store.
+ * progresso das metas pode ser aumentado ou diminuído em incrementos de 5%, respeitando os limites de 0% e 100%.
+ * formulário cria metas e hábitos localmente; novas entradas são salvas pelo Zustand `persist` no AsyncStorage.
 
   
 

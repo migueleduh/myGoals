@@ -1,10 +1,12 @@
 import { Pressable, Text, View } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
 
 type HabitCardProps = {
   name: string;
   currentStreak: number;
   completed: boolean;
   onToggle?: () => void;
+  onDelete?: () => void;
 };
 
 export default function HabitCard({
@@ -12,6 +14,7 @@ export default function HabitCard({
   currentStreak,
   completed,
   onToggle,
+  onDelete,
 }: HabitCardProps) {
   return (
     <View className={`flex-row items-center gap-3 rounded-2xl border ${completed ? " border-emerald-900" : ""} bg-zinc-900 px-[18px] py-4`}>
@@ -34,6 +37,15 @@ export default function HabitCard({
         onPress={onToggle}
       >
         {completed ? <Text className="text-[13px] font-bold text-black">✓</Text> : null}
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Excluir hábito: ${name}`}
+        className="h-10 w-10 items-center justify-center rounded-lg active:bg-zinc-800"
+        hitSlop={4}
+        onPress={onDelete}
+      >
+        <Ionicons name="trash-outline" size={18} color="#ef4444" />
       </Pressable>
     </View>
   );

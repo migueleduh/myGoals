@@ -1,4 +1,4 @@
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, View, Alert } from 'react-native';
 import Header from '../../components/Header';
 import ScrollingWrapper from '../../components/ScrollingWrapper';
 import CardStreak from '../../components/CardStreak';
@@ -12,6 +12,7 @@ export default function HomeScreen() {
 const habits = useGoalsStore((state) => state.habits);
 const toggleHabitForToday = useGoalsStore((state) => state.toggleHabitForToday);
 const registerRelapse = useGoalsStore((state) => state.registerRelapse);
+const deleteHabit = useGoalsStore((state) => state.deleteHabit);
 
 
   function checkHabitToday(habitId: string): boolean {
@@ -21,6 +22,21 @@ const registerRelapse = useGoalsStore((state) => state.registerRelapse);
   
     return habit.completed_dates.includes(today) ? true : false;
   }   
+
+  function confirmDeleteHabit(habitName:string, habitId:string){
+    Alert.alert(
+  "Excluir hábito?",
+  `Deseja excluir "${habitName}"?`,
+  [
+    { text: "Cancelar", style: "cancel" },
+    {
+      text: "Excluir",
+      style: "destructive",
+      onPress: () => deleteHabit(habitId),
+    },
+  ],
+);
+  }
 
 
   return (
@@ -41,9 +57,11 @@ const registerRelapse = useGoalsStore((state) => state.registerRelapse);
                 currentStreak={habit.current_streak}
                 bestStreak={habit.best_streak}
                  onRegisterRelapse={() => registerRelapse(habit.id)}
+                onDelete={() => confirmDeleteHabit(habit.name, habit.id)}
                 key={habit.id}
                 {...habit}
-              />)
+              />
+            )
             return null;
           }
       )}
@@ -66,10 +84,12 @@ const registerRelapse = useGoalsStore((state) => state.registerRelapse);
                   currentStreak={habit.current_streak}
                   completed={checkHabitToday(habit.id)}
                   onToggle={() => toggleHabitForToday(habit.id)}
-                />) 
+                  onDelete={() => confirmDeleteHabit(habit.name, habit.id)}
+                />
+              )
 
-              return ;  
-            })} 
+              return;
+            })}
           </View>
         </View>
     </ScrollingWrapper>

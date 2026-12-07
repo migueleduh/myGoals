@@ -7,12 +7,18 @@ import { diffInDays } from "../utils/daysDiff";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createJSONStorage, persist } from "zustand/middleware";
 
+
 type GoalHabitState = {
   goals: Goal[];
   habits: Habit[];
+  addGoal: (goal: Goal) => void;
+  addHabit: (habit: Habit) => void;
   increaseGoalProgress: (id: string) => void;
+  decreaseGoalProgress: (id: string) => void;
   toggleHabitForToday: (id: string) => void;
   registerRelapse: (id:string) => void;
+  deleteGoal: (id: string) => void;
+  deleteHabit: (id: string) => void;
 };
 
 export const useGoalsStore = create<GoalHabitState>()(
@@ -21,15 +27,46 @@ export const useGoalsStore = create<GoalHabitState>()(
   goals: mockGoals,
   habits: mockHabits,
 
+  addGoal: (goal) => {
+    set((state) => ({ goals: [goal, ...state.goals] }));
+  },
+
+  addHabit: (habit) => {
+    set((state) => ({ habits: [habit, ...state.habits] }));
+  },
+
+  deleteGoal: (id) => {
+    set((state) => ({goals: state.goals.filter((goal) =>   goal.id !== id ) }));
+  },
+
+  deleteHabit: (id) => {
+    set((state) => ({habits: state.habits.filter((habit) => habit.id !== id )}));
+  },
+
   increaseGoalProgress: (id) => {
-    const goals = get().goals;
-    const newGoals = goals.map((goal) => {
-    
-    return  goal.id === id ? {...goal, progress: goal.progress + 5} : goal;
-    });
+    set((state) => ({
+      goals: state.goals.map((goal) =>
+        goal.id === id
+          ? {
+              ...goal,
+              progress: Math.min(100, Math.max(0, goal.progress + 5)),
+            }
+          : goal,
+      ),
+    }));
+  },
 
-    set({goals: newGoals})
-
+  decreaseGoalProgress: (id) => {
+    set((state) => ({
+      goals: state.goals.map((goal) =>
+        goal.id === id
+          ? {
+              ...goal,
+              progress: Math.min(100, Math.max(0, goal.progress - 5)),
+            }
+          : goal,
+      ),
+    }));
   },
 
   toggleHabitForToday: (id) => {

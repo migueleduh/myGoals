@@ -1,7 +1,10 @@
-    export default interface Habit{
-    id: string;               // UUID gerado pelo Supabase
+import type { GoalCategory } from "./Goal";
+
+export default interface Habit {
+    id: string;               // Identificador único do hábito
     user_id?: string;         // ID do usuário autenticado
     name: string;
+    category?: GoalCategory;
     action: HabitType;
     description?: string;
     frequency: HabitFrequency;
@@ -11,6 +14,6 @@
     created_at: string;
     }
 
-    type HabitFrequency = 'daily' | 'weekly';
-    type HabitType = 'build' | 'leave';
+export type HabitFrequency = 'daily' | 'weekly';
+export type HabitType = 'build' | 'leave';
 

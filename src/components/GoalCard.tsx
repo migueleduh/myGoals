@@ -1,17 +1,13 @@
 import { Pressable, Text, View } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import type  Goal  from "../types/Goal";
+import { GOAL_CATEGORY_OPTIONS } from "../utils/goalCategories";
 
 type GoalCardProps = {
   goal: Goal;
-  onUpdate?: (goal: Goal) => void;
-};
-
-const categoryLabels: Record<string, string> = {
-  "Language Learning": "Idiomas",
-  "Personal Development": "Desenvolvimento pessoal",
-  "Community Service": "Serviço comunitário",
-  "Time Management": "Gestão do tempo",
-  "Self-Care": "Autocuidado",
+  onIncrease?: () => void;
+  onDecrease?: () => void;
+  onDelete?: () => void;
 };
 
 function formatDeadline(deadline: string) {
@@ -24,9 +20,16 @@ function formatDeadline(deadline: string) {
   return formatted.charAt(0).toLocaleUpperCase("pt-BR") + formatted.slice(1);
 }
 
-export default function GoalCard({ goal, onUpdate }: GoalCardProps) {
+export default function GoalCard({
+  goal,
+  onIncrease,
+  onDecrease,
+  onDelete,
+}: GoalCardProps) {
   const progress = Math.min(100, Math.max(0, goal.progress));
-  const category = categoryLabels[goal.category] ?? goal.category;
+  const category =
+    GOAL_CATEGORY_OPTIONS.find((option) => option.value === goal.category)
+      ?.label ?? goal.category;
 
   return (
     <View className="rounded-2xl border border-zinc-800 bg-zinc-900 p-[18px]">
@@ -66,14 +69,41 @@ export default function GoalCard({ goal, onUpdate }: GoalCardProps) {
         <Text className="text-xs text-neutral-500">
           Até {formatDeadline(goal.deadline)}
         </Text>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`Atualizar progresso da meta ${goal.name}`}
-          className="rounded-lg border border-emerald-900 px-3 py-1.5 active:bg-emerald-950"
-          onPress={() => onUpdate?.(goal)}
-        >
-          <Text className="text-xs font-medium text-emerald-500">Atualizar</Text>
-        </Pressable>
+        <View className="flex-row items-center gap-2">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Diminuir progresso da meta ${goal.name} em 5%`}
+            accessibilityState={{ disabled: progress <= 0 }}
+            className={`rounded-lg border border-zinc-700 px-3 py-1.5 ${
+              progress <= 0 ? "opacity-40" : "active:bg-zinc-800"
+            }`}
+            disabled={progress <= 0}
+            onPress={onDecrease}
+          >
+            <Text className="text-xs font-medium text-zinc-300">-5%</Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Aumentar progresso da meta ${goal.name} em 5%`}
+            accessibilityState={{ disabled: progress >= 100 }}
+            className={`rounded-lg border border-emerald-900 px-3 py-1.5 ${
+              progress >= 100 ? "opacity-40" : "active:bg-emerald-950"
+            }`}
+            disabled={progress >= 100}
+            onPress={onIncrease}
+          >
+            <Text className="text-xs font-medium text-emerald-500">+5%</Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Excluir meta: ${goal.name}`}
+            className="h-10 w-10 items-center justify-center rounded-lg active:bg-zinc-800"
+            hitSlop={4}
+            onPress={onDelete}
+          >
+            <Ionicons name="trash-outline" size={18} color="#ef4444" />
+          </Pressable>
+        </View>
       </View>
     </View>
   );
