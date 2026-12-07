@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, Text, TextInput, View, KeyboardAvoidingView,Platform } from "react-native";
 import { useRouter } from "expo-router";
 import SelectorType from "../components/SelectorType";
 import type Goal from "../types/Goal";
@@ -110,6 +110,10 @@ export default function Modal() {
   );
 
   return (
+    <KeyboardAvoidingView
+  style={{ flex: 1 }}
+  behavior={Platform.OS === "ios" ? "padding" : "height"}
+  >
     <View className="flex-1 justify-end">
       <Pressable
         className="absolute inset-0 bg-black/60"
@@ -230,5 +234,6 @@ export default function Modal() {
         </Pressable>
       </View>
     </View>
+    </KeyboardAvoidingView>
   );
 }
