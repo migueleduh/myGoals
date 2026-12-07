@@ -52,12 +52,22 @@ O myGoal é uma aplicação  mobile que tem o objetivo de ajudar a organizar tar
 #### Checkpoint Final: Refatoração, Testes & Documentação
 - [x] Revisão e limpeza de código (remoção de logs e dados simulados)
 - [x] Testes de funcionamento em dispositivo físico via Expo Go
-- [ ] Atualização final do `README.md` com prints/GIFs demonstrativos das telas
+- [x] Atualização final do `README.md` com capturas demonstrativas das telas
 - [ ] Produção do vídeo/material de apresentação da disciplina
 
 
 ##  🖼️ Prototipação de Telas
 Link: https://www.figma.com/make/kLMtydxK1Oze6cvkVd3vKw/Complete-the-task?code-node-id=0-6&p=f&t=XuRgYWmTgv9bf0jO-0&fullscreen=1
+
+## 📱 Capturas de Tela
+
+| Tela Hoje | Formulário de hábito |
+| --- | --- |
+| <img src="./assets/screenshots/tela-hoje.png" alt="Tela Hoje com hábitos e dias limpos" width="200"> | <img src="./assets/screenshots/formulario-habito.png" alt="Formulário para criar um hábito" width="200"> |
+
+| Formulário de meta | Tela Metas |
+| --- | --- |
+| <img src="./assets/screenshots/formulario-meta.png" alt="Formulário para criar uma meta" width="200"> | <img src="./assets/screenshots/tela-metas.png" alt="Tela de metas e progresso" width="200"> |
 
 
 ##  🗃️ Modelagem do Banco
