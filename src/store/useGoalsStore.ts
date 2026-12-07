@@ -1,5 +1,4 @@
 import { create } from "zustand";
-import { mockGoals, mockHabits } from "../mocks";
 import type Goal from "../types/Goal";
 import type Habit from "../types/Habit";
 import { getLocalDateString } from "../utils/date";
@@ -24,8 +23,8 @@ type GoalHabitState = {
 export const useGoalsStore = create<GoalHabitState>()(
   persist(
     (set, get) => ({
-  goals: mockGoals,
-  habits: mockHabits,
+  goals: [],
+  habits: [],
 
   addGoal: (goal) => {
     set((state) => ({ goals: [goal, ...state.goals] }));

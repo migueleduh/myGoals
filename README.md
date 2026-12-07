@@ -46,12 +46,12 @@ O myGoal é uma aplicação  mobile que tem o objetivo de ajudar a organizar tar
 - [x] Integração do `AsyncStorage` com o middleware `persist` do Zustand para salvar hábitos e metas localmente
 - [x] Hidratação automática da store com os dados armazenados ao iniciar o aplicativo
 - [x] Alerta de confirmação antes de resetar ou excluir hábitos/metas
-- [ ] Tratamento de telas vazias (*Empty States*) para quando não houver itens cadastrados
+- [x] Tratamento de telas vazias (*Empty States*) para metas e para cada tipo de hábito
 - [x] Validação básica dos campos nos formulários de criação
 
 #### Checkpoint Final: Refatoração, Testes & Documentação
-- [ ] Revisão e limpeza de código (remoção de logs e dados simulados)
-- [ ] Testes de funcionamento em dispositivo físico via Expo Go
+- [x] Revisão e limpeza de código (remoção de logs e dados simulados)
+- [x] Testes de funcionamento em dispositivo físico via Expo Go
 - [ ] Atualização final do `README.md` com prints/GIFs demonstrativos das telas
 - [ ] Produção do vídeo/material de apresentação da disciplina
 
@@ -97,6 +97,7 @@ link da modelagem: https://dbdiagram.io/d/6aaad989af7c3b0bd1f96387
  * persistência local de metas e hábitos com Zustand `persist` e AsyncStorage; os dados são carregados ao iniciar a store.
  * progresso das metas pode ser aumentado ou diminuído em incrementos de 5%, respeitando os limites de 0% e 100%.
  * formulário cria metas e hábitos localmente; novas entradas são salvas pelo Zustand `persist` no AsyncStorage.
+ * telas vazias informam quando não há metas, hábitos para construir ou hábitos para deixar cadastrados.
 
   
 
