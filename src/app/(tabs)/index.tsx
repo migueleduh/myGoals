@@ -5,6 +5,7 @@ import CardStreak from '../../components/CardStreak';
 import HabitCard from '../../components/HabitCard';
 import { useGoalsStore } from '../../store/useGoalsStore';
 import { getLocalDateString } from '../../utils/date';
+import { ProgressRing } from '../../components/ProgressRing';
 
 export default function HomeScreen() {
   const habits = useGoalsStore((state) => state.habits);
@@ -35,15 +36,38 @@ export default function HomeScreen() {
 
   const leaveHabits = habits.filter((habit) => habit.action === 'leave');
   const buildHabits = habits.filter((habit) => habit.action === 'build');
+  const completedBuildHabits = buildHabits.filter((habit) => checkHabitToday(habit.id),).length;
 
   return (
     <ScrollingWrapper edges={["top", "left", "right"]}>
       <Header name="Miguel" />
 
+      <View className=" mx-4 rounded-2xl border border-zinc-800 bg-zinc-900 px-[18px] py-5">
+          <Text className="flex-1 text-[11px] font-medium uppercase tracking-[1px] text-neutral-500  pl-2 mb-3">SEU DIA</Text>
+           <View className="flex-row items-center gap-4">
+              <ProgressRing
+                tasks={buildHabits.length}
+                completed={completedBuildHabits}
+              />
+
+              <View className="flex-1">
+                  <Text className="text-3xl font-bold text-zinc-100">
+                    {completedBuildHabits}
+                    <Text className="text-lg font-normal text-neutral-500">
+                      {' / '}{buildHabits.length}
+                    </Text>
+                  </Text>
+                  <Text className="text-xs text-neutral-500">
+                    hábitos concluídos
+                  </Text>
+              </View>
+          </View>
+      </View>
+
       {leaveHabits.length > 0 ? (
         <ScrollView
           horizontal
-          className="mt-1"
+          className="mt-7"
           contentContainerClassName="gap-4 px-[17px] pb-2"
           showsHorizontalScrollIndicator={false}
         >

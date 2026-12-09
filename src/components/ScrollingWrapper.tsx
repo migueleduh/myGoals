@@ -18,7 +18,7 @@ export default function ScrollingWrapper({
   fillMax,
 }: ScreenWrapperProps) {
   return (
-    <SafeAreaView className="flex-1 bg-zinc-950 p-1" edges={edges} >
+    <SafeAreaView className="flex-1 bg-zinc-950 p-1 " edges={edges} >
       <ScrollView contentContainerStyle={fillMax ? { flexGrow: 1 } : undefined}>
       {statusBarStyle ? <StatusBar style={statusBarStyle} /> : null}
       {children}
