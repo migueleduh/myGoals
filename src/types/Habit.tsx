@@ -12,6 +12,7 @@ export default interface Habit {
     current_streak: number;
     best_streak: number;
     created_at: string;
+    lastRelapseDate?:string,
     }
 
 export type HabitFrequency = 'daily' | 'weekly';

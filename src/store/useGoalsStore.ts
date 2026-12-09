@@ -10,6 +10,8 @@ import { createJSONStorage, persist } from "zustand/middleware";
 type GoalHabitState = {
   goals: Goal[];
   habits: Habit[];
+  introduction: boolean;
+  userName: string | null;
   addGoal: (goal: Goal) => void;
   addHabit: (habit: Habit) => void;
   increaseGoalProgress: (id: string) => void;
@@ -18,13 +20,34 @@ type GoalHabitState = {
   registerRelapse: (id:string) => void;
   deleteGoal: (id: string) => void;
   deleteHabit: (id: string) => void;
+  completeIntro: () => void;
+  saveName: (name:string) => void;
+  recalculateStreaks: () => void;
 };
+
+function getCleanDayCount(habit: Habit) {
+  const cleanSince =
+    habit.lastRelapseDate ??
+    getLocalDateString(new Date(habit.created_at));
+
+  return Math.max(0, diffInDays(cleanSince));
+}
 
 export const useGoalsStore = create<GoalHabitState>()(
   persist(
     (set, get) => ({
   goals: [],
   habits: [],
+  userName: null,
+  introduction: false,
+  
+  completeIntro: () => {
+    set(({introduction: true}));
+  },    
+
+  saveName: (name) => {
+    set(({userName: name.charAt(0).toUpperCase() + name.slice(1)}));
+  },
 
   addGoal: (goal) => {
     set((state) => ({ goals: [goal, ...state.goals] }));
@@ -53,6 +76,33 @@ export const useGoalsStore = create<GoalHabitState>()(
           : goal,
       ),
     }));
+  },
+
+  recalculateStreaks: () => {
+    const habits = get().habits;
+    const updatedHabits = habits.map((habit) => {
+      if (habit.action !== "leave") return habit;
+
+      const currentStreak = getCleanDayCount(habit);
+      const bestStreak = Math.max(habit.best_streak, currentStreak);
+
+      if (
+        habit.current_streak === currentStreak &&
+        habit.best_streak === bestStreak
+      ) {
+        return habit;
+      }
+
+      return {
+        ...habit,
+        current_streak: currentStreak,
+        best_streak: bestStreak,
+      };
+    });
+
+    if (updatedHabits.some((habit, index) => habit !== habits[index])) {
+      set({ habits: updatedHabits });
+    }
   },
 
   decreaseGoalProgress: (id) => {
@@ -106,12 +156,14 @@ export const useGoalsStore = create<GoalHabitState>()(
   registerRelapse: (id) => {
     const today = getLocalDateString();
     const habit = get().habits.find((h) => h.id === id);
-    if (!habit) return;
+    if (!habit || habit.action !== "leave") return;
 
     const updatedHabit: Habit = {
       ...habit,
       completed_dates: habit.completed_dates.filter((date) => date !== today),
       current_streak: 0,
+      best_streak: Math.max(habit.best_streak, getCleanDayCount(habit)),
+      lastRelapseDate: today,
     };
 
     set((state) => ({
@@ -125,6 +177,8 @@ export const useGoalsStore = create<GoalHabitState>()(
       partialize: (state) => ({
         goals: state.goals,
         habits: state.habits,
+        introduction: state.introduction,
+        userName: state.userName,
       }),
     },
   ),

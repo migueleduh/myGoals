@@ -61,13 +61,9 @@ Link: https://www.figma.com/make/kLMtydxK1Oze6cvkVd3vKw/Complete-the-task?code-n
 
 ## 📱 Capturas de Tela
 
-| Tela Hoje | Formulário de hábito |
-| --- | --- |
-| <img src="./assets/screenshots/tela-hoje.png" alt="Tela Hoje com hábitos e dias limpos" width="200"> | <img src="./assets/screenshots/formulario-habito.png" alt="Formulário para criar um hábito" width="200"> |
-
-| Formulário de meta | Tela Metas |
-| --- | --- |
-| <img src="./assets/screenshots/formulario-meta.png" alt="Formulário para criar uma meta" width="200"> | <img src="./assets/screenshots/tela-metas.png" alt="Tela de metas e progresso" width="200"> |
+| Tela Hoje | Formulário de hábito | Tela Metas |
+| --- | --- | --- |
+| <img src="./assets/screenshots/tela-hoje.png" alt="Tela Hoje com hábitos e dias limpos" width="180"> | <img src="./assets/screenshots/formulario-habito.png" alt="Formulário para criar um hábito" width="180"> | <img src="./assets/screenshots/tela-metas.png" alt="Tela de metas e progresso" width="180"> |
 
 
 ##  🗃️ Modelagem do Banco

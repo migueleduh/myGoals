@@ -1,4 +1,5 @@
-import { Alert, ScrollView, Text, View } from 'react-native';
+import { useEffect } from 'react';
+import { Alert, AppState, ScrollView, Text, View } from 'react-native';
 import Header from '../../components/Header';
 import ScrollingWrapper from '../../components/ScrollingWrapper';
 import CardStreak from '../../components/CardStreak';
@@ -11,7 +12,42 @@ export default function HomeScreen() {
   const habits = useGoalsStore((state) => state.habits);
   const toggleHabitForToday = useGoalsStore((state) => state.toggleHabitForToday);
   const registerRelapse = useGoalsStore((state) => state.registerRelapse);
+  const recalculateStreaks = useGoalsStore((state) => state.recalculateStreaks);
   const deleteHabit = useGoalsStore((state) => state.deleteHabit);
+  const userName = useGoalsStore((state) => state.userName );
+
+  useEffect(() => {
+    recalculateStreaks();
+
+    let midnightTimer: ReturnType<typeof setTimeout> | undefined;
+    const scheduleNextMidnight = () => {
+      const now = new Date();
+      const nextMidnight = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+      );
+
+      midnightTimer = setTimeout(() => {
+        recalculateStreaks();
+        scheduleNextMidnight();
+      }, nextMidnight.getTime() - now.getTime());
+    };
+
+    scheduleNextMidnight();
+    const appStateSubscription = AppState.addEventListener("change", (state) => {
+      if (state !== "active") return;
+
+      recalculateStreaks();
+      if (midnightTimer) clearTimeout(midnightTimer);
+      scheduleNextMidnight();
+    });
+
+    return () => {
+      if (midnightTimer) clearTimeout(midnightTimer);
+      appStateSubscription.remove();
+    };
+  }, [recalculateStreaks]);
 
   function checkHabitToday(habitId: string): boolean {
     const today = getLocalDateString();
@@ -34,13 +70,28 @@ export default function HomeScreen() {
     );
   }
 
+  function confirmResetStreak(id:string){
+    Alert.alert(
+      'Resetar hábito?',
+      `Deseja registrar uma recaida e zerar sua streak atual?`,
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        {
+          text: 'Registrar',
+          style: 'destructive',
+          onPress: () => registerRelapse(id),
+        },
+      ],
+    );
+  }
+
   const leaveHabits = habits.filter((habit) => habit.action === 'leave');
   const buildHabits = habits.filter((habit) => habit.action === 'build');
   const completedBuildHabits = buildHabits.filter((habit) => checkHabitToday(habit.id),).length;
 
   return (
     <ScrollingWrapper edges={["top", "left", "right"]}>
-      <Header name="Miguel" />
+      <Header name={userName ? userName : ''} />
 
       <View className=" mx-4 rounded-2xl border border-zinc-800 bg-zinc-900 px-[18px] py-5">
           <Text className="flex-1 text-[11px] font-medium uppercase tracking-[1px] text-neutral-500  pl-2 mb-3">SEU DIA</Text>
@@ -78,7 +129,7 @@ export default function HomeScreen() {
                 days={habit.current_streak}
                 currentStreak={habit.current_streak}
                 bestStreak={habit.best_streak}
-                onRegisterRelapse={() => registerRelapse(habit.id)}
+                onRegisterRelapse={() => confirmResetStreak(habit.id)}
                 onDelete={() => confirmDeleteHabit(habit.name, habit.id)}
             />
           ))}
