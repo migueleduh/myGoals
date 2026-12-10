@@ -2,11 +2,13 @@ import "../../global.css";
 import { Stack } from "expo-router";
 import { useEffect } from "react";
 import { Platform } from "react-native";
+import { StatusBar } from "expo-status-bar";
 import { NavigationBar } from "expo-navigation-bar";
 export default function RootLayout() {
 
   useEffect(() => {
     if (Platform.OS === "android") {
+      StatusBar.setStyle("light", false);
       NavigationBar.setHidden(true);
     }
   }, []);

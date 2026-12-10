@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  ScrollView,
   Text,
   TextInput,
   View,
@@ -15,7 +17,24 @@ export default function NameIntro() {
   const [name, setName] = useState("");
   const [error, setErro] = useState("");
   const [isNameFocused, setNameFocused] = useState(false);
+  const [isKeyboardVisible, setKeyboardVisible] = useState(false);
   const saveName = useGoalsStore((state) => state.saveName);
+
+  useEffect(() => {
+    const showSubscription = Keyboard.addListener("keyboardDidShow", (event) => {
+      Keyboard.scheduleLayoutAnimation(event);
+      setKeyboardVisible(true);
+    });
+    const hideSubscription = Keyboard.addListener("keyboardDidHide", (event) => {
+      Keyboard.scheduleLayoutAnimation(event);
+      setKeyboardVisible(false);
+    });
+
+    return () => {
+      showSubscription.remove();
+      hideSubscription.remove();
+    };
+  }, []);
 
   const handleSubmit = () => {
     const trimmedName = name.trim();
@@ -29,12 +48,18 @@ export default function NameIntro() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-zinc-900">
-      <KeyboardAvoidingView
-        className="flex-1"
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-      >
-        <View className="flex-1 justify-center px-7">
+    <KeyboardAvoidingView
+      className="flex-1 bg-zinc-900"
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    >
+      <SafeAreaView className="flex-1 bg-zinc-900">
+        <ScrollView
+          className="flex-1"
+          contentContainerClassName={`grow px-7 py-8 ${
+            isKeyboardVisible ? "justify-start" : "justify-center"
+          }`}
+          keyboardShouldPersistTaps="handled"
+        >
           <Text className="text-white text-[13px] font-bold">
             MYGOALS
           </Text>
@@ -85,8 +110,8 @@ export default function NameIntro() {
               Continuar
             </Text>
           </Pressable>
-        </View>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+        </ScrollView>
+      </SafeAreaView>
+    </KeyboardAvoidingView>
   );
 }

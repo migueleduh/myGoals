@@ -42,7 +42,7 @@ export const useGoalsStore = create<GoalHabitState>()(
   introduction: false,
   
   completeIntro: () => {
-    set(({introduction: true}));
+    set({ introduction: true });
   },    
 
   saveName: (name) => {
